@@ -24,9 +24,9 @@ Below is an example of the new remap, with and without a selected binding, compa
 
 |    |    |
 |---:|:---|
-| ![Example remap without bindings](images/action_remap_axis.png)   | Original remap (binding not supported)|
-| ![Example remap with bindings](images/remap_axis_to_binding.png)  | New remap with bound axis chosen      |
-| ![Example remap with bindings](images/remap_axis_unbound.png)     | New remap with unbound axis chosen    |
+| ![Original R13 remap](images/action_remap_axis.png)   | Original remap (binding not supported)|
+| ![New remap example with binding selection](images/remap_axis_to_binding.png)  | New remap with bound axis chosen      |
+| ![New remap example with unbound axis](images/remap_axis_unbound.png)     | New remap with unbound axis chosen    |
 
 This approach does require additional setup:
 
@@ -37,7 +37,14 @@ Fortunately for (1), we have abstracted the virtual devices where we no longer h
 
 Again, if in-sim functions are contained inside a text file, we can simplify our lives with (2) as well. We can create another script to export bindings within the current profile, with their corresponding VJoy outputs, into the entries of our sim config file. If the sim does not use a user-editable text config file, the in-sim wizard should be used after bindings have been mapped to physical inputs.
 
-The recommended approach is to import all possible sim functions into Joystick Gremlin, then export the bound VJoy outputs back to the sim. This gives direct access to all relevant functions within Joystick Gremlin, even if those functions are not later bound to physical inputs. Additionally, modification of in-sim config files is only required once when using this method.
+Bindings can be examined and edited manually from each VJoy output device tab. The updated version includes an *Action Binding* input field, in addition to the existing *Action Description* field. The given binding is shown at the right for each VJoy output. Now, all VJoy outputs are shown on each VJoy tab, not just axes.
+
+|    |    |
+|---:|:---|
+|![Original R13 VJoy tab without bindings](images/vjoy_without_binding.png)| Original VJoy tab |
+|![New VJoy tab with bindings](images/vjoy_binding.png)| New VJoy tab |
+
+The recommended approach for setting up a new sim is to import all possible sim functions into Joystick Gremlin, then export the bound VJoy outputs back to the sim. This gives direct access to all relevant functions within Joystick Gremlin, even if those functions are not later bound to physical inputs. Additionally, modification of in-sim config files is only required once when using this method.
 
 >Note: Binding selection is not (yet) supported in macro VJoy selectors, so macro behavior with virtual outputs is unchanged from the R13 release. To help find the correct virtual output, you may use a Remap for reference.
 
