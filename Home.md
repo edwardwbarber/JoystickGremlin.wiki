@@ -10,8 +10,6 @@ By introducing *bindings* to Joystick Gremlin, we can include the mapping from v
 
 ## Mapping without Bindings
 
----
-
 In the R13 release, each `Remap` action in Joystick Gremlin lets us map one physical axis/button to one virtual axis/button. Naturally, we might start with a 1:1 mapping - all physical inputs map to individual virtual outputs. Then, we activate the profile, load the sim's mapping wizard, and remap each button in the sim to the appropriate virtual output by pressing the desired physical input. This happily lets us adjust dead zones and sensitivities in Joystick Gremlin for that physical device Without having to re-jigger things for each and every sim. Only the in-sim bindings need to change.
 
 Now, say we have a sim which supports more functions than we have physical buttons for. We could set shift bindings and create conditional remaps on certain buttons: "when SHIFT is released, map Button A to Virtual Button 1; when SHIFT is held, map Button A to Virtual Button 2". Then, just jump back in our sim and map the new virtual keys by holding SHIFT and pressing the same buttons. But wait, we've accidentally mapped over an existing virtual button! So now we go back into Joystick Gremlin, adjust the offending button and try again. But how can we be sure we're not stepping on another button this time? Joystick Gremlin has no knowledge of bound and unbound virtual buttons - we have the keep track of it ourselves. Depending on how many shift functions we want, we may have to spill over into a second virtual device. If we then add another physical device, what do we do? Do we map that to a third (or even fourth) virtual device? What if we want some of the new device's buttons to overlap with our existing ones?
