@@ -18,9 +18,15 @@ Joystick Gremlin is extremely powerful, but reliance on user mapping to virtual 
 
 ## Mapping with Bindings
 
-With this fork of the original code, the virtual device selector widget is modified to give the user a second *binding* selection option, in addition to the original VJoy device and axis/button drop-downs. The list of bindings is mapped to a list of virtual axes/buttons, so selecting a binding is no different than selecting the corresponding VJoy output - but we avoid the step of needing to manually cross-reference which in-sim binding corresponds to which VJoy output. Now, we can also map multiple physical inputs to one binding and ensure they all update together if that binding needs to be assigned to a new virtual device.
+With this fork from R13, the virtual device selector widget is modified to give the user a second *binding* selection option, in addition to the original VJoy device and axis/button drop-downs. The list of bindings is mapped to a list of virtual axes/buttons, so selecting a binding is no different than selecting the corresponding VJoy output - but we avoid the step of needing to manually cross-reference which in-sim binding corresponds to which VJoy output. Now, we can also map multiple physical inputs to one binding and ensure they all update together if that binding needs to be assigned to a new virtual device.
 
-<!-- todo: add image with new binding -->
+Below is an example of the new remap, with and without a selected binding, compared to the R13 remap implementation. When a new remap is created, the first bound but unused VJoy output is chosen (that is, a bound VJoy output that is not already selected in another remap). If the "blank" binding drop-down entry is selected, the first unbound and unused VJoy output is selected. Changing the VJoy output selection will update the binding drop-down to match. Similarly, changing the binding drop-down will also update the VJoy output selection to match. If remaps are edited in the profile XML file, the binding attribute is always matched first if it is non-empty.
+
+|    |    |
+|---:|:---|
+| ![Example remap without bindings](images/action_remap_axis.png)   | Original remap (binding not supported)|
+| ![Example remap with bindings](images/remap_axis_to_binding.png)  | New remap with bound axis chosen      |
+| ![Example remap with bindings](images/remap_axis_unbound.png)     | New remap with unbound axis chosen    |
 
 This approach does require additional setup:
 
