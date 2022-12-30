@@ -2,8 +2,6 @@
 
 ## Overview
 
----
-
 Joystick Gremlin sits between our physical sticks and the program of interest (*the sim*). As long as we provide we provide a means to activate the bound vjoy axes and buttons, the sim does not care if we exchange one set of physical inputs for another. That lets us retain complete control over how we map from physical inputs to virtual ones, which is the purpose of Joystick Gremlin in the first place.
 
 However, this requires us to create two mappings: (1) between the sim and our virtual device(s) and (2) from our physical devices to our virtual ones. Up to the current (R13) release, Joystick Gremlin only provides a means to track the mapping from physical devices to virtual ones. The user must rely on descriptions or other manual means to track the intended mapping from virtual devices to the sim. [Below](#mapping-without-bindings), we provide an example scenario where this mapping process can cause confusion.
@@ -21,8 +19,6 @@ Now, say we have a sim which supports more functions than we have physical butto
 Joystick Gremlin is extremely powerful, but reliance on user mapping to virtual devices, which are then mapped to in-sim bindings, turns the layer of virtual abstraction into a hindrance, instead of the asset it was at the outset. Fundamentally, we don't care how things are bound to virtual devices under the hood. What we really would like to do is skip the VJoy part altogether and assign physical axis and buttons (including shifted buttons, merged axes, etc.) onto the in-sim bindings. The question is, how can we do that while still leveraging the other amazing features Joystick Gremlin provides?
 
 ## Mapping with Bindings
-
----
 
 With this fork of the original code, the virtual device selector widget is modified to give the user a second *binding* selection option, in addition to the original VJoy device and axis/button drop-downs. The list of bindings is mapped to a list of virtual axes/buttons, so selecting a binding is no different than selecting the corresponding VJoy output - but we avoid the step of needing to manually cross-reference which in-sim binding corresponds to which VJoy output. Now, we can also map multiple physical inputs to one binding and ensure they all update together if that binding needs to be assigned to a new virtual device.
 
@@ -42,8 +38,6 @@ The recommended approach is to import all possible sim functions into Joystick G
 >Note: Binding selection is not (yet) supported in macro VJoy selectors, so macro behavior with virtual outputs is unchanged from the R13 release. To help find the correct virtual output, you may use a Remap for reference.
 
 ## Binding Uniqueness
-
----
 
 It should be self-evident that every VJoy output may only map to a single in-sim function, regardless of Gremlin mode. Binding uniqueness is enforced in Joystick Gremlin on profile read and when new bindings are added from within Gremlin itself.
 
