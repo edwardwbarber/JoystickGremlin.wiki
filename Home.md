@@ -46,7 +46,7 @@ Bindings can be examined and edited manually from each VJoy output device tab. T
 
 The recommended approach for setting up a new sim is to import all possible sim functions into Joystick Gremlin, then export the bound VJoy outputs back to the sim. This gives direct access to all relevant functions within Joystick Gremlin, even if those functions are not later bound to physical inputs. Additionally, modification of in-sim config files is only required once when using this method.
 
->Note: Binding selection is not (yet) supported in macro VJoy selectors, so macro behavior with virtual outputs is unchanged from the R13 release. To help find the correct virtual output, you may use a Remap for reference.
+>Binding selection is not (yet) supported in macro VJoy selectors, so macro behavior with virtual outputs is unchanged from the R13 release. To help find the correct virtual output, you may use a Remap for reference.
 
 ## Binding Uniqueness
 
@@ -58,4 +58,4 @@ When binding text is changed from the VJoy tabs within Joystick Gremlin, we chec
 
 For determining binding uniqueness, all binding strings are treated as case-sensitive. Leading and trailing whitespace is also stripped upon entry.
 
->Note: Binding descriptions are not forced to be unique. Like bindings, VJoy output item descriptions are copied across all modes. For convenience they are cleared if their associated VJoy binding is cleared due to an overwrite.
+>Binding descriptions are not forced to be unique. Like bindings, VJoy output item descriptions are copied across all modes. For convenience they are cleared if their associated VJoy binding is cleared due to an overwrite.
